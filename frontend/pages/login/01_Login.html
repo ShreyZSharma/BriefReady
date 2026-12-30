@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#100d1c"><title>Login | BriefReady</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body class="login-page-body">
+<section class="login-page page active" id="loginPage">
+<nav class="login-nav">
+<a aria-label="BriefReady home" class="brand" href="#"><span class="brand-mark">B</span><span>Brief<span class="brand-gold">Ready</span></span></a>
+</nav>
+<div class="login-glow glow-one"></div><div class="login-glow glow-two"></div><div class="login-glow glow-three"></div>
+<main class="login-content">
+<div class="login-copy">
+<h1>Turn ideas into<br/><span class="gradient-text">clear direction.</span></h1>
+<p class="login-lead">BriefReady transforms unstructured client requests into actionable project briefs, insightful questions, and clear deliverables — so your team can build with confidence.</p>
+<ul class="benefit-list">
+<li><span class="benefit-icon">✦</span><span><b>Understand every request</b><small>Identify confirmed, unclear and missing requirements.</small></span></li>
+<li><span class="benefit-icon gold-icon">▤</span><span><b>Ask smarter questions</b><small>Reveal gaps before they become costly rework.</small></span></li>
+<li><span class="benefit-icon violet-icon">◈</span><span><b>Build with a clear brief</b><small>Turn analysis into a structured project plan.</small></span></li>
+</ul>
+<div class="trust-row"><div class="avatar-stack"><i>JD</i><i>AK</i><i>MR</i><i>+</i></div><span>Built for teams that turn ideas into impact</span></div>
+</div>
+<div class="auth-card" id="authCard">
+<div class="auth-heading"><span class="auth-symbol">✦</span><div><h2>Welcome back</h2><p>Sign in to your BriefReady workspace.</p></div></div>
+<div class="social-row"><button class="social-btn google-only" type="button"><b class="google-g">G</b> Continue with Google</button></div>
+<div class="or-line"><span>OR CONTINUE WITH EMAIL</span></div>
+<form id="loginForm">
+<label for="email">Email address</label><input id="email" placeholder="you@company.com" required="" type="email"/>
+<div class="password-label"><label for="password">Password</label><a href="#" id="forgotPassword">Forgot?</a></div>
+<div class="password-wrap"><input id="password" minlength="4" placeholder="Enter your password" required="" type="password"/><button aria-label="Show password" id="togglePassword" type="button">◉</button></div>
+<label class="remember"><input checked="" type="checkbox"/> <span>Remember me</span></label>
+<button class="btn btn-gradient auth-submit" type="submit">Sign in to workspace <span>→</span></button>
+</form>
+<p class="auth-foot">New to BriefReady? <a href="#" id="createAccount">Create an account</a></p>
+</div>
+</main>
+<footer class="login-footer"><span>© 2026 BriefReady</span><span>Clarity before creation.</span><span>Privacy · Terms</span></footer>
+</section>
+<div class="toast" id="toast"></div><script>const toast=m=>{const t=document.getElementById('toast');if(t){t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}};
+document.getElementById('loginForm')?.addEventListener('submit',e=>{e.preventDefault();location.href='02_Dashboard.html'});
+document.querySelector('.google-only')?.addEventListener('click',()=>{toast('Demo Google sign-in: connect Google OAuth for real authentication.');setTimeout(()=>location.href='02_Dashboard.html',700)});
+document.getElementById('togglePassword')?.addEventListener('click',()=>{const p=document.getElementById('password');p.type=p.type==='password'?'text':'password'});
+document.getElementById('forgotPassword')?.addEventListener('click',e=>{e.preventDefault();toast('Password reset requires backend authentication.')});
+document.getElementById('createAccount')?.addEventListener('click',e=>{e.preventDefault();toast('Connect account registration to your backend.')});</script></body></html>
