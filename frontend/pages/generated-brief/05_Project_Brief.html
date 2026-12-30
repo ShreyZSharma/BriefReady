@@ -1,40 +1,645 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#100d1c"><title>Brief | BriefReady</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body class="app-page-body">
-<section id="appPage" class="app-page active"><aside class="sidebar">
-<div class="sidebar-brand"><a class="brand" data-page="dashboard" href="#"><span class="brand-mark">B</span><span>Brief<span class="brand-gold">Ready</span></span></a><button class="collapse-btn" id="collapseSidebar">‹</button></div>
-<button class="workspace-switch"><span class="workspace-icon">BR</span><span><b>My Workspace</b><small>Free workspace</small></span><span class="chevron">⌄</span></button>
-<div class="nav-label">WORKSPACE</div>
-<nav class="side-nav">
-<button class="nav-item" data-page="dashboard"><span class="nav-icon">▦</span><span>Overview</span></button>
-<button class="nav-item" data-page="chat"><span class="nav-icon">◌</span><span>Chat assistant</span><span class="nav-badge">AI</span></button>
-<button class="nav-item" data-page="analyse"><span class="nav-icon">⌕</span><span>Analyse request</span></button>
-<button class="active nav-item" data-page="brief"><span class="nav-icon">▤</span><span>Project brief</span></button>
-<button class="nav-item" data-page="history"><span class="nav-icon">◷</span><span>History</span></button>
-</nav>
-<div class="nav-label nav-label-bottom">PREFERENCES</div>
-<nav class="side-nav"><button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></button><button class="nav-item" id="helpButton"><span class="nav-icon">?</span><span>Help &amp; support</span></button></nav>
-<div class="sidebar-bottom"><div class="plan-card"><span class="plan-star">✦</span><b>Make more with AI</b><small>Unlock more analyses and workspace tools.</small><button type="button">Explore plans ↗</button></div><div class="user-profile"><div class="user-avatar">YK</div><span><b id="profileName">Your Workspace</b><small>Project member</small></span><button id="logoutButton" title="Sign out">⋯</button></div></div>
-</aside><main class="main-area"><header class="topbar"><div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="topTitle">Project brief</strong></div><div class="top-actions"><button class="icon-button" title="Notifications">♧<i class="notification-dot"></i></button><button class="icon-button" id="themeToggle" title="Toggle theme">☼</button><div class="top-avatar">YK</div></div></header><section class="active brief-view view" id="briefView">
-<div class="brief-toolbar"><div class="page-title-row compact"><div><div class="eyebrow light-eyebrow">PROJECT DOCUMENT</div><h1>Project <span class="gold-text">brief</span></h1><p>Review, edit and prepare your team handoff.</p></div><span class="status-pill"><i></i> DRAFT</span></div><div class="toolbar-actions"><button class="outline-button" id="editBrief">✎ <span>Edit mode</span></button><button class="outline-button" id="copyBrief">▣ <span>Copy</span></button><button class="btn btn-gradient" id="downloadBrief">↓ <span>Download brief</span></button></div></div>
-<div class="brief-layout">
-<aside class="brief-toc"><div class="toc-title">DOCUMENT SECTIONS</div><a href="#briefSummary">▤ Executive summary</a><a href="#briefObjectives">◎ Project objectives</a><a href="#briefRequirements">☷ Requirements</a><a href="#briefQuestions">？ Client questions</a><a href="#briefDeliverables">▣ Deliverables</a><a href="#briefAssumptions">◇ Assumptions &amp; risks</a></aside>
-<article class="brief-document" id="briefDocument">
-<div class="document-kicker">BRIEFREADY <span>·</span> PROJECT DOCUMENT</div><h2 contenteditable="false" id="briefProjectName">Project Brief — New Client Project</h2><p class="document-meta">Generated <span id="briefDate"></span> <span class="meta-divider">•</span> Version 1.0 <span class="meta-divider">•</span> AI-assisted draft</p>
-<section id="briefSummary"><h3><span>01</span> Executive summary</h3><p contenteditable="false" id="briefSummaryText">Your project summary will appear here after you analyse a client request. This document turns the original message into a clear starting point for discussion and delivery.</p></section>
-<section id="briefObjectives"><h3><span>02</span> Project objectives</h3><ul id="briefObjectivesList"><li>Clarify the client's primary goal and desired outcome.</li><li>Align the project team around agreed requirements.</li></ul></section>
-<section id="briefRequirements"><h3><span>03</span> Requirement breakdown</h3><div id="briefRequirementList"><p class="empty-note">Run an analysis to populate confirmed, unclear and missing requirements.</p></div></section>
-<section id="briefQuestions"><h3><span>04</span> Questions for the client</h3><ol id="briefQuestionList"><li>What is the primary goal or success measure for this project?</li><li>Are there any constraints, deadlines or preferences we should know?</li></ol></section>
-<section id="briefDeliverables"><h3><span>05</span> Proposed deliverables</h3><ul id="briefDeliverableList"><li>Approved project scope and requirements.</li><li>Agreed delivery plan and acceptance criteria.</li></ul></section>
-<section id="briefAssumptions"><h3><span>06</span> Assumptions &amp; risks</h3><p>Items not explicitly confirmed by the client must remain assumptions until validated. Review all unclear and missing requirements before committing to scope, cost or timeline.</p></section>
-<div class="document-signoff"><span>Prepared with <b>BriefReady AI</b></span><span>Clarity before creation.</span></div>
-</article>
-<aside class="brief-assistant"><div class="assistant-panel-head"><span class="assistant-mini-icon">✦</span><div><b>BriefReady AI</b><small><i></i> DOCUMENT ASSISTANT</small></div></div><div class="assistant-panel-body"><div class="assistant-message"><b>Hello! I'm BriefReady AI.</b><p>I can help you refine this brief, review requirements and prepare questions for your client.</p></div><div class="assistant-suggestions"><button data-brief-prompt="Suggest improvements to this brief">Improve this brief</button><button data-brief-prompt="Check for missing requirements">Find missing requirements</button><button data-brief-prompt="Make the deliverables more specific">Refine deliverables</button></div></div><form class="brief-assistant-input" id="briefAssistantForm"><input id="briefAssistantInput" placeholder="Ask about your brief..."/><button type="submit">↑</button></form></aside>
-</div>
-</section></main></section>
-<div class="toast" id="toast"></div><script>const toast=m=>{const t=document.getElementById('toast');if(t){t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){e.preventDefault();location.href=({dashboard:'02_Dashboard.html',chat:'03_Chat.html',analyse:'04_Analyse.html',brief:'05_Project_Brief.html',history:'06_History.html',settings:'02_Dashboard.html'})[b.dataset.page]||'02_Dashboard.html'}});
-document.getElementById('logoutButton')?.addEventListener('click',()=>location.href='01_Login.html');
-document.getElementById('collapseSidebar')?.addEventListener('click',()=>document.querySelector('.sidebar')?.classList.toggle('collapsed'));
-document.getElementById('themeToggle')?.addEventListener('click',()=>document.body.classList.toggle('warm-theme'));
-document.getElementById('briefDate').textContent=new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});document.getElementById('editBrief')?.addEventListener('click',()=>{const b=document.getElementById('briefDocument');const on=b.dataset.edit!=='true';b.querySelectorAll('h2,p,li').forEach(x=>{if(!x.classList.contains('document-kicker'))x.contentEditable=String(on)});b.dataset.edit=String(on);document.getElementById('editBrief').innerHTML=on?'✓ <span>Finish editing</span>':'✎ <span>Edit mode</span>'});document.getElementById('copyBrief')?.addEventListener('click',()=>navigator.clipboard?.writeText(document.getElementById('briefDocument').innerText).then(()=>toast('Brief copied')));document.getElementById('downloadBrief')?.addEventListener('click',()=>{const blob=new Blob([document.getElementById('briefDocument').innerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BriefReady-Project-Brief.html';a.click();URL.revokeObjectURL(a.href)});document.getElementById('briefAssistantForm')?.addEventListener('submit',e=>{e.preventDefault();toast('Connect an LLM API to enable AI brief assistance.')});document.querySelectorAll('[data-brief-prompt]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('briefAssistantInput').value=b.dataset.briefPrompt}));
-</script></body></html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100d1c">
+    <title>Brief | BriefReady</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../style/style.css">
+</head>
+
+<body class="app-page-body">
+
+<section id="appPage" class="app-page active">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <a class="brand" data-page="dashboard" href="#">
+                <span class="brand-mark">B</span>
+                <span>Brief<span class="brand-gold">Ready</span></span>
+            </a>
+            <button class="collapse-btn" id="collapseSidebar">‹</button>
+        </div>
+
+        <button class="workspace-switch">
+            <span class="workspace-icon">BR</span>
+            <span>
+                <b>My Workspace</b>
+                <small>Free workspace</small>
+            </span>
+            <span class="chevron">⌄</span>
+        </button>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="side-nav">
+            <button class="nav-item" data-page="dashboard">
+                <span class="nav-icon">▦</span>
+                <span>Overview</span>
+            </button>
+
+            <button class="nav-item" data-page="chat">
+                <span class="nav-icon">◌</span>
+                <span>Chat assistant</span>
+                <span class="nav-badge">AI</span>
+            </button>
+
+            <button class="nav-item" data-page="analyse">
+                <span class="nav-icon">⌕</span>
+                <span>Analyse request</span>
+            </button>
+
+            <button class="active nav-item" data-page="brief">
+                <span class="nav-icon">▤</span>
+                <span>Project brief</span>
+            </button>
+
+            <button class="nav-item" data-page="history">
+                <span class="nav-icon">◷</span>
+                <span>History</span>
+            </button>
+        </nav>
+
+        <div class="nav-label nav-label-bottom">PREFERENCES</div>
+
+        <nav class="side-nav">
+            <button class="nav-item" data-page="settings">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </button>
+
+            <button class="nav-item" id="helpButton">
+                <span class="nav-icon">?</span>
+                <span>Help &amp; support</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="plan-card">
+                <span class="plan-star">✦</span>
+                <b>Make more with AI</b>
+                <small>Unlock more analyses and workspace tools.</small>
+                <button type="button">Explore plans ↗</button>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">YK</div>
+                <span>
+                    <b id="profileName">Your Workspace</b>
+                    <small>Project member</small>
+                </span>
+                <button id="logoutButton" title="Sign out">⋯</button>
+            </div>
+
+        </div>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+
+            <div class="breadcrumbs">
+                <span>Workspace</span>
+                <b>/</b>
+                <strong id="topTitle">Project brief</strong>
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-button" title="Notifications">
+                    ♧<i class="notification-dot"></i>
+                </button>
+
+                <button class="icon-button" id="themeToggle" title="Toggle theme">
+                    ☼
+                </button>
+
+                <div class="top-avatar">YK</div>
+            </div>
+
+        </header>
+
+        <section class="active brief-view view" id="briefView">
+
+            <div class="brief-toolbar">
+
+                <div class="page-title-row compact">
+                    <div>
+                        <div class="eyebrow light-eyebrow">PROJECT DOCUMENT</div>
+                        <h1>Project <span class="gold-text">brief</span></h1>
+                        <p>Review, edit and prepare your team handoff.</p>
+                    </div>
+
+                    <span class="status-pill"><i></i> DRAFT</span>
+                </div>
+
+                <div class="toolbar-actions">
+                    <button class="outline-button" id="editBrief">
+                        ✎ <span>Edit mode</span>
+                    </button>
+
+                    <button class="outline-button" id="copyBrief">
+                        ▣ <span>Copy</span>
+                    </button>
+
+                    <button class="btn btn-gradient" id="downloadBrief">
+                        ↓ <span>Download brief</span>
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="brief-layout">
+
+                <aside class="brief-toc">
+                    <div class="toc-title">DOCUMENT SECTIONS</div>
+
+                    <a href="#briefSummary">▤ Executive summary</a>
+                    <a href="#briefObjectives">◎ Project objectives</a>
+                    <a href="#briefRequirements">☷ Requirements</a>
+                    <a href="#briefQuestions">？ Client questions</a>
+                    <a href="#briefDeliverables">▣ Deliverables</a>
+                    <a href="#briefAssumptions">◇ Assumptions &amp; risks</a>
+                </aside>
+
+                <article class="brief-document" id="briefDocument">
+
+                    <div class="document-kicker">
+                        BRIEFREADY <span>·</span> PROJECT DOCUMENT
+                    </div>
+
+                    <h2 contenteditable="false" id="briefProjectName">
+                        Project Brief — New Client Project
+                    </h2>
+
+                    <p class="document-meta">
+                        Generated <span id="briefDate"></span>
+                        <span class="meta-divider">•</span>
+                        Version 1.0
+                        <span class="meta-divider">•</span>
+                        AI-assisted draft
+                    </p>
+
+                    <section id="briefSummary">
+                        <h3><span>01</span> Executive summary</h3>
+
+                        <p contenteditable="false" id="briefSummaryText">
+                            Your project summary will appear here after you analyse a client request. This document turns the original message into a clear starting point for discussion and delivery.
+                        </p>
+                    </section>
+
+                    <section id="briefObjectives">
+                        <h3><span>02</span> Project objectives</h3>
+
+                        <ul id="briefObjectivesList">
+                            <li>Clarify the client's primary goal and desired outcome.</li>
+                            <li>Align the project team around agreed requirements.</li>
+                        </ul>
+                    </section>
+
+                    <section id="briefRequirements">
+                        <h3><span>03</span> Requirement breakdown</h3>
+
+                        <div id="briefRequirementList">
+                            <p class="empty-note">
+                                Run an analysis to populate confirmed, unclear and missing requirements.
+                            </p>
+                        </div>
+                    </section>
+
+                    <section id="briefQuestions">
+                        <h3><span>04</span> Questions for the client</h3>
+
+                        <ol id="briefQuestionList">
+                            <li>What is the primary goal or success measure for this project?</li>
+                            <li>Are there any constraints, deadlines or preferences we should know?</li>
+                        </ol>
+                    </section>
+
+                    <section id="briefDeliverables">
+                        <h3><span>05</span> Proposed deliverables</h3>
+
+                        <ul id="briefDeliverableList">
+                            <li>Approved project scope and requirements.</li>
+                            <li>Agreed delivery plan and acceptance criteria.</li>
+                        </ul>
+                    </section>
+
+                    <section id="briefAssumptions">
+                        <h3><span>06</span> Assumptions &amp; risks</h3>
+
+                        <p>
+                            Items not explicitly confirmed by the client must remain assumptions until validated. Review all unclear and missing requirements before committing to scope, cost or timeline.
+                        </p>
+                    </section>
+
+                    <div class="document-signoff">
+                        <span>Prepared with <b>BriefReady AI</b></span>
+                        <span>Clarity before creation.</span>
+                    </div>
+
+                </article>
+
+                <aside class="brief-assistant">
+
+                    <div class="assistant-panel-head">
+                        <span class="assistant-mini-icon">✦</span>
+
+                        <div>
+                            <b>BriefReady AI</b>
+                            <small><i></i> DOCUMENT ASSISTANT</small>
+                        </div>
+                    </div>
+
+                    <div class="assistant-panel-body">
+
+                        <div class="assistant-message">
+                            <b>Hello! I'm BriefReady AI.</b>
+                            <p>
+                                I can help you refine this brief, review requirements and prepare questions for your client.
+                            </p>
+                        </div>
+
+                        <div class="assistant-suggestions">
+                            <button data-brief-prompt="Suggest improvements to this brief">
+                                Improve this brief
+                            </button>
+
+                            <button data-brief-prompt="Check for missing requirements">
+                                Find missing requirements
+                            </button>
+
+                            <button data-brief-prompt="Make the deliverables more specific">
+                                Refine deliverables
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <form class="brief-assistant-input" id="briefAssistantForm">
+                        <input id="briefAssistantInput" placeholder="Ask about your brief..."/>
+                        <button type="submit">↑</button>
+                    </form>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// Toast notification
+const toast = message => {
+    const t = document.getElementById('toast');
+
+    if (t) {
+        t.textContent = message;
+        t.classList.add('show');
+
+        setTimeout(() => t.classList.remove('show'), 2400);
+    }
+};
+
+
+// Workspace navigation
+document.addEventListener('click', e => {
+
+    const button = e.target.closest('[data-page]');
+
+    if (button) {
+        e.preventDefault();
+
+        location.href = ({
+            dashboard: '../dashboard/02_Dashboard.html',
+            chat: '../chat/03_Chat.html',
+            analyse: '../analysis/04_Analyse.html',
+            brief: '../generated-brief/05_Project_Brief.html',
+            history: '../history/06_History.html',
+            settings: '../dashboard/02_Dashboard.html'
+        })[button.dataset.page] || '02_Dashboard.html';
+    }
+
+});
+
+
+// Logout
+document.getElementById('logoutButton')?.addEventListener('click', () => {
+    location.href = '01_Login.html';
+});
+
+
+// Sidebar collapse
+document.getElementById('collapseSidebar')?.addEventListener('click', () => {
+    document.querySelector('.sidebar')?.classList.toggle('collapsed');
+});
+
+
+// Theme toggle
+document.getElementById('themeToggle')?.addEventListener('click', () => {
+    document.body.classList.toggle('warm-theme');
+});
+
+
+// Document date
+document.getElementById('briefDate').textContent =
+    new Date().toLocaleDateString(undefined, {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
+
+
+// Document reference
+const briefDocument = document.getElementById('briefDocument');
+
+
+// Save edited document automatically
+function saveEditedBrief() {
+
+    if (briefDocument.dataset.generated === 'true') {
+
+        localStorage.setItem(
+            'briefready_edited_document',
+            briefDocument.innerHTML
+        );
+
+    }
+
+}
+
+briefDocument.addEventListener('input', saveEditedBrief);
+
+
+// Edit mode
+document.getElementById('editBrief')?.addEventListener('click', () => {
+
+    const b = document.getElementById('briefDocument');
+
+    const on = b.dataset.edit !== 'true';
+
+    b.querySelectorAll('h2,p,li').forEach(element => {
+
+        if (!element.classList.contains('document-kicker')) {
+            element.contentEditable = String(on);
+        }
+
+    });
+
+    b.dataset.edit = String(on);
+
+    document.getElementById('editBrief').innerHTML =
+        on
+            ? '✓ <span>Finish editing</span>'
+            : '✎ <span>Edit mode</span>';
+
+});
+
+
+// Copy brief
+document.getElementById('copyBrief')?.addEventListener('click', () => {
+
+    navigator.clipboard
+        ?.writeText(briefDocument.innerText)
+        .then(() => toast('Brief copied'));
+
+});
+
+
+// Download brief
+document.getElementById('downloadBrief')?.addEventListener('click', () => {
+
+    const blob = new Blob(
+        [briefDocument.innerHTML],
+        { type: 'text/html' }
+    );
+
+    const a = document.createElement('a');
+
+    a.href = URL.createObjectURL(blob);
+    a.download = 'BriefReady-Project-Brief.html';
+
+    a.click();
+
+    URL.revokeObjectURL(a.href);
+
+});
+
+
+// Assistant form
+document.getElementById('briefAssistantForm')?.addEventListener('submit', e => {
+
+    e.preventDefault();
+
+    toast('Connect an LLM API to enable AI brief assistance.');
+
+});
+
+
+// Assistant suggestion buttons
+document.querySelectorAll('[data-brief-prompt]').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        document.getElementById('briefAssistantInput').value =
+            button.dataset.briefPrompt;
+
+    });
+
+});
+
+</script>
+
+
+<script>
+
+// Retrieve the latest analysis
+const saved = localStorage.getItem('briefready_last_analysis');
+
+if (saved) {
+
+    const data = JSON.parse(saved);
+
+    const brief = data.brief;
+
+    const questions = data.questions || [];
+
+
+    // Executive summary
+    document.getElementById('briefSummaryText').textContent =
+        `The client requested the following: "${data.request}"`;
+
+
+    // Project title
+    document.getElementById('briefProjectName').textContent =
+        'Project Brief — Client Project';
+
+
+    // Objectives
+    const objectives = document.getElementById('briefObjectivesList');
+
+    objectives.replaceChildren();
+
+    brief.confirmed.forEach(item => {
+
+        const li = document.createElement('li');
+
+        li.textContent = item;
+
+        objectives.appendChild(li);
+
+    });
+
+
+    // Requirements
+    const requirements = document.getElementById('briefRequirementList');
+
+    requirements.replaceChildren();
+
+
+    function addRequirementGroup(label, items) {
+
+        const heading = document.createElement('h4');
+
+        heading.textContent = label.toUpperCase();
+
+        requirements.appendChild(heading);
+
+
+        if (items.length === 0) {
+
+            const empty = document.createElement('p');
+
+            empty.textContent = 'None identified.';
+
+            requirements.appendChild(empty);
+
+            return;
+
+        }
+
+
+        const list = document.createElement('ul');
+
+        items.forEach(item => {
+
+            const li = document.createElement('li');
+
+            li.textContent = item;
+
+            list.appendChild(li);
+
+        });
+
+        requirements.appendChild(list);
+
+    }
+
+
+    addRequirementGroup('Confirmed', brief.confirmed);
+
+    addRequirementGroup('Unclear', brief.unclear);
+
+    addRequirementGroup('Missing', brief.missing);
+
+
+    // Client questions
+    const questionList = document.getElementById('briefQuestionList');
+
+    questionList.replaceChildren();
+
+    questions.forEach(question => {
+
+        const li = document.createElement('li');
+
+        li.textContent = question;
+
+        questionList.appendChild(li);
+
+    });
+
+
+    // Proposed deliverables
+    const deliverables = document.getElementById('briefDeliverableList');
+
+    deliverables.replaceChildren();
+
+    [
+        'Reviewed and validated project requirements.',
+        'Agreed project scope and deliverables.',
+        'Client-approved delivery plan.'
+    ].forEach(item => {
+
+        const li = document.createElement('li');
+
+        li.textContent = item;
+
+        deliverables.appendChild(li);
+
+    });
+
+
+    // Assumptions and risks
+    const assumptions = document.getElementById('briefAssumptions');
+
+    const note = document.createElement('p');
+
+    note.textContent =
+        'The following items need client validation before the team commits to scope or delivery:';
+
+
+    const riskList = document.createElement('ul');
+
+    [...brief.unclear, ...brief.missing].forEach(item => {
+
+        const li = document.createElement('li');
+
+        li.textContent = item;
+
+        riskList.appendChild(li);
+
+    });
+
+    assumptions.querySelector('p')?.remove();
+
+    assumptions.append(note, riskList);
+
+
+    // Mark the document as generated
+    briefDocument.dataset.generated = 'true';
+
+
+    // Restore previously edited content
+    const editedDocument = localStorage.getItem(
+        'briefready_edited_document'
+    );
+
+    if (editedDocument) {
+
+        briefDocument.innerHTML = editedDocument;
+
+    }
+
+} else {
+
+    console.log('No saved analysis found.');
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#100d1c"><title>Chat | BriefReady</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body class="app-page-body">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#100d1c"><title>Chat | BriefReady</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style/style.css"></head><body class="app-page-body">
 <section id="appPage" class="app-page active"><aside class="sidebar">
 <div class="sidebar-brand"><a class="brand" data-page="dashboard" href="#"><span class="brand-mark">B</span><span>Brief<span class="brand-gold">Ready</span></span></a><button class="collapse-btn" id="collapseSidebar">‹</button></div>
 <button class="workspace-switch"><span class="workspace-icon">BR</span><span><b>My Workspace</b><small>Free workspace</small></span><span class="chevron">⌄</span></button>
@@ -24,11 +24,115 @@
 </div>
 </section></main></section>
 <div class="toast" id="toast"></div><script>const toast=m=>{const t=document.getElementById('toast');if(t){t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){e.preventDefault();location.href=({dashboard:'02_Dashboard.html',chat:'03_Chat.html',analyse:'04_Analyse.html',brief:'05_Project_Brief.html',history:'06_History.html',settings:'02_Dashboard.html'})[b.dataset.page]||'02_Dashboard.html'}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){e.preventDefault();location.href=({dashboard:'../dashboard/02_Dashboard.html',chat:'../chat/03_Chat.html',analyse:'../analysis/04_Analyse.html',brief:'../generated-brief/05_Project_Brief.html',history:'../history/06_History.html',settings:'../dashboard/02_Dashboard.html'})[b.dataset.page]||'02_Dashboard.html'}});
 document.getElementById('logoutButton')?.addEventListener('click',()=>location.href='01_Login.html');
 document.getElementById('collapseSidebar')?.addEventListener('click',()=>document.querySelector('.sidebar')?.classList.toggle('collapsed'));
 document.getElementById('themeToggle')?.addEventListener('click',()=>document.body.classList.toggle('warm-theme'));
 const form=document.getElementById('chatForm'), input=document.getElementById('chatInput'), messages=document.getElementById('chatMessages');
-function sendChat(text){if(!text.trim())return;const welcome=messages.querySelector('.assistant-welcome');if(welcome)welcome.remove();const u=document.createElement('div');u.className='chat-bubble user';u.textContent=text;messages.appendChild(u);input.value='';setTimeout(()=>{const a=document.createElement('div');a.className='chat-bubble assistant';a.textContent='Let’s clarify the project goal, intended users, essential features, timeline, budget and success criteria. Use Analyse Request to identify missing details.';messages.appendChild(a);messages.scrollTop=messages.scrollHeight},350)}
+async function sendChat(text) {
+    if (!text.trim()) return;
+
+    const welcome = messages.querySelector('.assistant-welcome');
+    if (welcome) welcome.remove();
+
+    const userMessage = document.createElement('div');
+    userMessage.className = 'chat-bubble user';
+    userMessage.textContent = text;
+    messages.appendChild(userMessage);
+
+    input.value = '';
+
+    const loading = document.createElement('div');
+    loading.className = 'chat-bubble assistant';
+    loading.textContent = 'Analysing your project request...';
+    messages.appendChild(loading);
+
+    messages.scrollTop = messages.scrollHeight;
+
+    try {
+        const response = await fetch('http://127.0.0.1:8000/analyze', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: text })
+        });
+
+        if (!response.ok) {
+            throw new Error('Backend request failed');
+        }
+
+        const data = await response.json();
+        const brief = data.brief;
+
+        if (!brief || !Array.isArray(brief.confirmed) ||
+            !Array.isArray(brief.unclear) ||
+            !Array.isArray(brief.missing)) {
+            throw new Error('Invalid analysis response');
+        }
+
+        // Save analysis for the Analyse page.
+        localStorage.removeItem('briefready_edited_document');
+        localStorage.setItem('briefready_last_request', text);
+
+        localStorage.setItem('briefready_last_analysis', JSON.stringify({
+            request: text,
+            received_at: data.received_at,
+            response_ms: data.response_ms,
+            brief: brief
+        }));
+
+        // Build the analysis response safely.
+        loading.replaceChildren();
+
+        const heading = document.createElement('h3');
+        heading.textContent = 'Analysis complete!';
+        loading.appendChild(heading);
+
+        const categories = [
+            { title: 'Confirmed requirements', items: brief.confirmed },
+            { title: 'Needs clarification', items: brief.unclear },
+            { title: 'Missing information', items: brief.missing }
+        ];
+
+        categories.forEach(category => {
+            const section = document.createElement('div');
+
+            const title = document.createElement('strong');
+            title.textContent = `${category.title} (${category.items.length})`;
+            section.appendChild(title);
+
+            if (category.items.length === 0) {
+                const empty = document.createElement('p');
+                empty.textContent = 'None identified.';
+                section.appendChild(empty);
+            } else {
+                const list = document.createElement('ul');
+
+                category.items.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    list.appendChild(li);
+                });
+
+                section.appendChild(list);
+            }
+
+            loading.appendChild(section);
+        });
+
+        const analyseLink = document.createElement('a');
+        analyseLink.href = '../analysis/04_Analyse.html';
+        analyseLink.textContent = 'Continue to Analyse Request →';
+        analyseLink.className = 'btn btn-primary';
+        loading.appendChild(analyseLink);
+
+    } catch (error) {
+        loading.textContent =
+            'Sorry, I could not complete the analysis. Please try again.';
+        console.error(error);
+    }
+
+    messages.scrollTop = messages.scrollHeight;
+}
+  
 form?.addEventListener('submit',e=>{e.preventDefault();sendChat(input.value)});document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>sendChat(b.dataset.prompt||b.textContent)));document.getElementById('newChat')?.addEventListener('click',()=>{messages.innerHTML='<div class="assistant-welcome"><div class="assistant-orb">✦</div><h2>Let’s make your idea<br><span class="gradient-text">clear and actionable.</span></h2><p>Tell me what you are planning to build.</p></div>'});document.getElementById('chatSearch')?.addEventListener('input',e=>document.querySelectorAll('.chat-history-item').forEach(x=>x.style.display=x.textContent.toLowerCase().includes(e.target.value.toLowerCase())?'flex':'none'));
 </script></body></html>
