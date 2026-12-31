@@ -15,7 +15,7 @@ origins = [
     origin.strip()
     for origin in os.getenv(
         "FRONTEND_ORIGINS",
-        "http://127.0.0.1:5500"
+        "http://127.0.0.1:5500,https://briefready.shreyz051207.workers.dev"
     ).split(",")
     if origin.strip()
 ]
