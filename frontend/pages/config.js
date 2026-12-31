@@ -1,2 +1,2 @@
 window.BRIEFREADY_API_URL =
-    window.BRIEFREADY_API_URL || 'http://127.0.0.1:8000';
+    'https://troubling-partly-displease.ngrok-free.dev';
