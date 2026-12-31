@@ -33,8 +33,37 @@
 <footer class="login-footer"><span>© 2026 BriefReady</span><span>Clarity before creation.</span><span>Privacy · Terms</span></footer>
 </section>
 <div class="toast" id="toast"></div><script>const toast=m=>{const t=document.getElementById('toast');if(t){t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}};
-document.getElementById('loginForm')?.addEventListener('submit',e=>{e.preventDefault();location.href='../dashboard/02_Dashboard.html'});
+document.getElementById('loginForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
 
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const password = document.getElementById('password').value;
+
+    const accounts = JSON.parse(
+        localStorage.getItem('briefready_accounts') || '[]'
+    );
+
+    const account = accounts.find(account => account.email === email);
+
+    if (!account) {
+        toast('No account found with this email. Please register first.');
+        return;
+    }
+
+    const data = new TextEncoder().encode(password);
+    const hash = await crypto.subtle.digest('SHA-256', data);
+    const enteredHash = Array.from(new Uint8Array(hash))
+        .map(byte => byte.toString(16).padStart(2, '0'))
+        .join('');
+
+    if (enteredHash !== account.passwordHash) {
+        toast('Incorrect email or password.');
+        return;
+    }
+
+    localStorage.setItem('briefready_session', 'active');
+    location.href = '../dashboard/02_Dashboard.html';
+});
 document.getElementById('togglePassword')?.addEventListener('click',()=>{const p=document.getElementById('password');p.type=p.type==='password'?'text':'password'});
 document.getElementById('forgotPassword')?.addEventListener('click',e=>{e.preventDefault();toast('Password reset requires backend authentication.')});
 document.getElementById('createAccount')?.addEventListener('click',e=>{

@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Builder | BriefReady</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <style>
+        .builder-content {
+            padding: 32px;
+            max-width: 1200px;
+            margin: auto;
+        }
+        .builder-card {
+            background: var(--card-bg, #211c30);
+            border: 1px solid #ffffff20;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .builder-card textarea {
+            width: 100%;
+            min-height: 130px;
+            padding: 14px;
+            margin: 14px 0;
+            border-radius: 10px;
+            background: #171321;
+            color: white;
+            border: 1px solid #ffffff30;
+            resize: vertical;
+            font: inherit;
+        }
+        .builder-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .preview-frame {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #ffffff30;
+            border-radius: 12px;
+            background: white;
+        }
+        .builder-status {
+            color: #c9a966;
+            margin: 12px 0;
+        }
+        .download-button {
+            padding: 11px 18px;
+            border-radius: 8px;
+            border: 1px solid #c9a966;
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="app-page-body">
+
+<section class="app-page active">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <a class="brand" href="../dashboard/02_Dashboard.html">
+                <span class="brand-mark">B</span>
+                <span>Brief<span class="brand-gold">Ready</span></span>
+            </a>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="side-nav">
+            <a class="nav-item" href="../dashboard/02_Dashboard.html">Overview</a>
+            <a class="nav-item" href="../chat/03_Chat.html">Chat assistant</a>
+            <a class="nav-item" href="../analysis/04_Analyse.html">Analyse request</a>
+            <a class="nav-item" href="../generated-brief/05_Project_Brief.html">Project brief</a>
+            <a class="nav-item" href="../history/06_History.html">History</a>
+            <a class="nav-item active" href="08_Website_Builder.html">Website Builder</a>
+        </nav>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="breadcrumbs">
+                <span>Workspace</span><b>/</b>
+                <strong>Website Builder</strong>
+            </div>
+            <div class="top-actions">
+                <button class="signout-button" id="logoutButton" type="button">Sign out</button>
+            </div>
+        </header>
+
+        <section class="builder-content">
+            <div class="builder-card">
+                <div class="eyebrow">✦ BRIEFREADY AI</div>
+                <h1>Turn your idea into a <span class="gradient-text">website.</span></h1>
+                <p>Describe the website you want. Our AI will generate a responsive HTML preview.</p>
+
+                <label for="websiteIdea"><strong>Describe your website idea</strong></label>
+                <textarea id="websiteIdea" maxlength="2000"
+                    placeholder="Example: Create a modern bookstore website with a hero section, book categories, featured books and contact details."></textarea>
+
+                <div class="builder-actions">
+                    <button class="btn btn-gold" id="generateButton">Generate website →</button>
+                    <button class="download-button" id="downloadButton" disabled>Download HTML</button>
+                </div>
+
+                <p class="builder-status" id="builderStatus" role="status"></p>
+            </div>
+
+            <div class="builder-card">
+                <h2>Live website preview</h2>
+                <p>Your generated website will appear below.</p>
+                <iframe
+                    id="websitePreview"
+                    class="preview-frame"
+                    title="Generated website preview"
+                    sandbox="">
+                </iframe>
+            </div>
+        </section>
+    </main>
+</section>
+
+<script src="../config.js"></script>
+<script>
+let generatedHTML = '';
+
+document.getElementById('logoutButton').addEventListener('click', () => {
+    localStorage.removeItem('briefready_session');
+    location.href = '../login/01_Login.html';
+});
+
+document.getElementById('generateButton').addEventListener('click', async () => {
+    const idea = document.getElementById('websiteIdea').value.trim();
+    const status = document.getElementById('builderStatus');
+    const button = document.getElementById('generateButton');
+    const download = document.getElementById('downloadButton');
+
+    if (idea.length < 10) {
+        status.textContent = 'Please describe your idea in at least 10 characters.';
+        return;
+    }
+
+    button.disabled = true;
+    download.disabled = true;
+    status.textContent = 'AI is building your website. This may take a minute...';
+
+    try {
+        const response = await fetch(
+            `${window.BRIEFREADY_API_URL}/generate-website`,
+            {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({idea})
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.detail || 'Website generation failed.');
+        }
+
+        generatedHTML = result.html;
+
+        document.getElementById('websitePreview').srcdoc = generatedHTML;
+        download.disabled = false;
+        status.textContent = 'Website generated successfully!';
+
+    } catch (error) {
+        status.textContent = error.message;
+    } finally {
+        button.disabled = false;
+    }
+});
+
+document.getElementById('downloadButton').addEventListener('click', () => {
+    if (!generatedHTML) return;
+
+    const file = new Blob([generatedHTML], {type: 'text/html'});
+    const url = URL.createObjectURL(file);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'briefready-generated-website.html';
+    link.click();
+
+    URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>

@@ -25,11 +25,7 @@
 <button class="collapse-btn" id="collapseSidebar">‹</button>
 </div>
 
-<button class="workspace-switch">
-<span class="workspace-icon">BR</span>
-<span><b>My Workspace</b><small>Free workspace</small></span>
-<span class="chevron">⌄</span>
-</button>
+
 
 <div class="nav-label">WORKSPACE</div>
 
@@ -39,6 +35,7 @@
 <button class="active nav-item" data-page="analyse"><span class="nav-icon">⌕</span><span>Analyse request</span></button>
 <button class="nav-item" data-page="brief"><span class="nav-icon">▤</span><span>Project brief</span></button>
 <button class="nav-item" data-page="history"><span class="nav-icon">◷</span><span>History</span></button>
+<button class="nav-item" data-page="website"><span class="nav-icon">✧</span><span>Website Builder</span><span class="nav-badge">NEW</span></button>
 </nav>
 
 <div class="nav-label nav-label-bottom">PREFERENCES</div>
@@ -48,19 +45,7 @@
 <button class="nav-item" id="helpButton"><span class="nav-icon">?</span><span>Help &amp; support</span></button>
 </nav>
 
-<div class="sidebar-bottom">
-<div class="plan-card">
-<span class="plan-star">✦</span>
-<b>Make more with AI</b>
-<small>Unlock more analyses and workspace tools.</small>
-<button type="button">Explore plans ↗</button>
-</div>
-<div class="user-profile">
-<div class="user-avatar">YK</div>
-<span><b id="profileName">Your Workspace</b><small>Project member</small></span>
-<button id="logoutButton" title="Sign out">⋯</button>
-</div>
-</div>
+
 
 </aside>
 
@@ -74,7 +59,7 @@
 <div class="top-actions">
 <button class="icon-button" title="Notifications">♧<i class="notification-dot"></i></button>
 <button class="icon-button" id="themeToggle" title="Toggle theme">☼</button>
-<div class="top-avatar">YK</div>
+<button class="signout-button" id="logoutButton" type="button">Sign out</button>
 </div>
 </header>
 
@@ -251,6 +236,7 @@ const pagePaths = {
     analyse: '../analysis/04_Analyse.html',
     brief: '../	generated-brief/05_Project_Brief.html',
     history: '../history/06_History.html',
+            website: '../website-builder/08_Website_Builder.html',
     settings: '../dashboard/02_Dashboard.html'
 };
 
@@ -264,6 +250,7 @@ document.addEventListener('click', event => {
 });
 
 document.getElementById('logoutButton')?.addEventListener('click', () => {
+    localStorage.removeItem('briefready_session');
     location.href = '../login/01_Login.html';
 });
 

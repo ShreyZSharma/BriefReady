@@ -73,23 +73,51 @@
         </section>
     </main>
 
-    <script>
-        document.getElementById('registerForm').addEventListener('submit', function(e) {
-            e.preventDefault();
 
-            const password = document.getElementById('password').value;
-            const confirmPassword = document.getElementById('confirmPassword').value;
+<script>
+document.getElementById('registerForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
 
-            if (password !== confirmPassword) {
-                alert('Passwords do not match.');
-                return;
-            }
+    const name = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
 
-            alert('Demo account created! Welcome to BriefReady.');
-            window.location.href = '../dashboard/02_Dashboard.html';
-        });
+    if (password.length < 8) {
+        alert('Password must contain at least 8 characters.');
+        return;
+    }
 
+    if (password !== confirmPassword) {
+        alert('Passwords do not match.');
+        return;
+    }
 
-    </script>
+    const accounts = JSON.parse(
+        localStorage.getItem('briefready_accounts') || '[]'
+    );
+
+    if (accounts.some(account => account.email === email)) {
+        alert('An account with this email already exists.');
+        return;
+    }
+
+    const data = new TextEncoder().encode(password);
+    const hash = await crypto.subtle.digest('SHA-256', data);
+    const passwordHash = Array.from(new Uint8Array(hash))
+        .map(byte => byte.toString(16).padStart(2, '0'))
+        .join('');
+
+    accounts.push({ name, email, passwordHash });
+
+    localStorage.setItem('briefready_accounts', JSON.stringify(accounts));
+
+    alert('Account created! You can now sign in.');
+    window.location.href = '../login/01_Login.html';
+});
+</script>
+
+</body>
+</html>
 </body>
 </html>

@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#100d1c"><title>Dashboard | BriefReady</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style/style.css"></head><body class="app-page-body">
 <section id="appPage" class="app-page active"><aside class="sidebar">
 <div class="sidebar-brand"><a class="active brand" data-page="dashboard" href="#"><span class="brand-mark">B</span><span>Brief<span class="brand-gold">Ready</span></span></a><button class="collapse-btn" id="collapseSidebar">‹</button></div>
-<button class="workspace-switch"><span class="workspace-icon">BR</span><span><b>My Workspace</b><small>Free workspace</small></span><span class="chevron">⌄</span></button>
 <div class="nav-label">WORKSPACE</div>
 <nav class="side-nav">
 <button class="active nav-item" data-page="dashboard"><span class="nav-icon">▦</span><span>Overview</span></button>
@@ -10,11 +9,12 @@
 <button class="nav-item" data-page="analyse"><span class="nav-icon">⌕</span><span>Analyse request</span></button>
 <button class="nav-item" data-page="brief"><span class="nav-icon">▤</span><span>Project brief</span></button>
 <button class="nav-item" data-page="history"><span class="nav-icon">◷</span><span>History</span></button>
+<button class="nav-item" data-page="website"><span class="nav-icon">✧</span><span>Website Builder</span><span class="nav-badge">NEW</span></button>
 </nav>
 <div class="nav-label nav-label-bottom">PREFERENCES</div>
 <nav class="side-nav"><button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></button><button class="nav-item" id="helpButton"><span class="nav-icon">?</span><span>Help &amp; support</span></button></nav>
-<div class="sidebar-bottom"><div class="plan-card"><span class="plan-star">✦</span><b>Make more with AI</b><small>Unlock more analyses and workspace tools.</small><button type="button">Explore plans ↗</button></div><div class="user-profile"><div class="user-avatar">YK</div><span><b id="profileName">Your Workspace</b><small>Project member</small></span><button id="logoutButton" title="Sign out">⋯</button></div></div>
-</aside><main class="main-area"><header class="topbar"><div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="topTitle">Overview</strong></div><div class="top-actions"><button class="icon-button" title="Notifications">♧<i class="notification-dot"></i></button><button class="icon-button" id="themeToggle" title="Toggle theme">☼</button><div class="top-avatar">YK</div></div></header><section class="active view" id="dashboardView">
+
+</aside><main class="main-area"><header class="topbar"><div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="topTitle">Overview</strong></div><div class="top-actions"><button class="icon-button" title="Notifications">♧<i class="notification-dot"></i></button><button class="icon-button" id="themeToggle" title="Toggle theme">☼</button><button class="signout-button" id="logoutButton" type="button">Sign out</button></div></header><section class="active view" id="dashboardView">
 <div class="welcome-row"><div><div class="eyebrow light-eyebrow"><span class="pulse-dot"></span> YOUR AI WORKSPACE</div><h1>Good to see you, <span class="gold-text">there.</span></h1><p>What would you like to work on today?</p></div><button class="btn btn-gradient" data-page="analyse">＋ New analysis</button></div>
 <div class="hero-panel"><div class="hero-orb">✦</div><div class="hero-copy"><span class="mini-tag">BRIEFREADY AI</span><h2>From a rough idea to a<br/><em>ready-to-build brief.</em></h2><p>Let AI uncover the details, ask the right questions, and give your team a confident starting point.</p><button class="btn btn-gold" data-page="analyse">Analyse a project <span>→</span></button></div><div class="hero-stat"><strong>3<span>×</span></strong><small>Clearer project<br/>definition steps</small><div class="stat-line"></div><small>Understand · Clarify · Deliver</small></div></div>
 <div class="section-heading"><div><h2>Choose your workspace</h2><p>Pick a tool to continue.</p></div><span class="subtle-label">QUICK ACCESS</span></div>
@@ -23,12 +23,16 @@
 <button class="feature-card featured-card" data-page="analyse"><span class="feature-icon analyse-icon">⌕</span><span class="feature-arrow">↗</span><h3>Analyse request</h3><p>Identify confirmed details, unclear points and missing requirements.</p><span class="card-link">Analyse a request →</span></button>
 <button class="feature-card" data-page="brief"><span class="feature-icon brief-icon">▤</span><span class="feature-arrow">↗</span><h3>Project brief</h3><p>Review and customise a structured brief with questions and deliverables.</p><span class="card-link">Open project brief →</span></button>
 <button class="feature-card" data-page="history"><span class="feature-icon history-icon">◷</span><span class="feature-arrow">↗</span><h3>History</h3><p>Return to your previous analyses and track recent project activity.</p><span class="card-link">View activity →</span></button>
+<button class="feature-card" data-page="website"><span class="feature-icon brief-icon">✧</span><span class="feature-arrow">↗</span><h3>Website Builder</h3><p>Turn your project idea into a responsive website preview using AI.</p><span class="card-link">Build a website →</span></button>
 </div>
 <div class="bottom-tip"><span>✧</span><div><b>A better brief starts with a better question.</b><small>Paste the original client message into Analyse Request to get started.</small></div><button data-page="analyse">Try it now →</button></div>
 </section></main></section>
 <div class="toast" id="toast"></div><script>const toast=m=>{const t=document.getElementById('toast');if(t){t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){e.preventDefault();location.href=({dashboard:'../dashboard/02_Dashboard.html',chat:'../chat/03_Chat.html',analyse:'../analysis/04_Analyse.html',brief:'../generated-brief/05_Project_Brief.html',history:'../history/06_History.html',settings:'../dashboard/02_Dashboard.html'})[b.dataset.page]||'02_Dashboard.html'}});
-document.getElementById('logoutButton')?.addEventListener('click',()=>location.href='01_Login.html');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){e.preventDefault();location.href=({dashboard:'../dashboard/02_Dashboard.html',chat:'../chat/03_Chat.html',analyse:'../analysis/04_Analyse.html',brief:'../generated-brief/05_Project_Brief.html',history:'../history/06_History.html',website:'../website-builder/08_Website_Builder.html',settings:'../dashboard/02_Dashboard.html'})[b.dataset.page]||'02_Dashboard.html'}});
+document.getElementById('logoutButton')?.addEventListener('click', () => {
+    localStorage.removeItem('briefready_session');
+    location.href = '../login/01_Login.html';
+});
 document.getElementById('collapseSidebar')?.addEventListener('click',()=>document.querySelector('.sidebar')?.classList.toggle('collapsed'));
 document.getElementById('themeToggle')?.addEventListener('click',()=>document.body.classList.toggle('warm-theme'));
 </script></body></html>
