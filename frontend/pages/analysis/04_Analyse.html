@@ -1,9 +1,38 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#100d1c"><title>Analyse | BriefReady</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body class="app-page-body">
-<section id="appPage" class="app-page active"><aside class="sidebar">
-<div class="sidebar-brand"><a class="brand" data-page="dashboard" href="#"><span class="brand-mark">B</span><span>Brief<span class="brand-gold">Ready</span></span></a><button class="collapse-btn" id="collapseSidebar">‹</button></div>
-<button class="workspace-switch"><span class="workspace-icon">BR</span><span><b>My Workspace</b><small>Free workspace</small></span><span class="chevron">⌄</span></button>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d1c">
+<title>Analyse | BriefReady</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style/style.css">
+</head>
+
+<body class="app-page-body">
+
+<section id="appPage" class="app-page active">
+
+<aside class="sidebar">
+
+<div class="sidebar-brand">
+<a class="brand" data-page="dashboard" href="#">
+<span class="brand-mark">B</span>
+<span>Brief<span class="brand-gold">Ready</span></span>
+</a>
+<button class="collapse-btn" id="collapseSidebar">‹</button>
+</div>
+
+<button class="workspace-switch">
+<span class="workspace-icon">BR</span>
+<span><b>My Workspace</b><small>Free workspace</small></span>
+<span class="chevron">⌄</span>
+</button>
+
 <div class="nav-label">WORKSPACE</div>
+
 <nav class="side-nav">
 <button class="nav-item" data-page="dashboard"><span class="nav-icon">▦</span><span>Overview</span></button>
 <button class="nav-item" data-page="chat"><span class="nav-icon">◌</span><span>Chat assistant</span><span class="nav-badge">AI</span></button>
@@ -11,38 +40,598 @@
 <button class="nav-item" data-page="brief"><span class="nav-icon">▤</span><span>Project brief</span></button>
 <button class="nav-item" data-page="history"><span class="nav-icon">◷</span><span>History</span></button>
 </nav>
+
 <div class="nav-label nav-label-bottom">PREFERENCES</div>
-<nav class="side-nav"><button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></button><button class="nav-item" id="helpButton"><span class="nav-icon">?</span><span>Help &amp; support</span></button></nav>
-<div class="sidebar-bottom"><div class="plan-card"><span class="plan-star">✦</span><b>Make more with AI</b><small>Unlock more analyses and workspace tools.</small><button type="button">Explore plans ↗</button></div><div class="user-profile"><div class="user-avatar">YK</div><span><b id="profileName">Your Workspace</b><small>Project member</small></span><button id="logoutButton" title="Sign out">⋯</button></div></div>
-</aside><main class="main-area"><header class="topbar"><div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="topTitle">Analyse request</strong></div><div class="top-actions"><button class="icon-button" title="Notifications">♧<i class="notification-dot"></i></button><button class="icon-button" id="themeToggle" title="Toggle theme">☼</button><div class="top-avatar">YK</div></div></header><section class="active analyse-view view" id="analyseView">
-<div class="page-title-row"><div><div class="eyebrow light-eyebrow">REQUIREMENT INTELLIGENCE</div><h1>Project <span class="gold-text">analysis</span></h1><p>Understand the request before your team starts building.</p></div><span class="status-pill"><i></i> AI ENGINE READY</span></div>
+
+<nav class="side-nav">
+<button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+<button class="nav-item" id="helpButton"><span class="nav-icon">?</span><span>Help &amp; support</span></button>
+</nav>
+
+<div class="sidebar-bottom">
+<div class="plan-card">
+<span class="plan-star">✦</span>
+<b>Make more with AI</b>
+<small>Unlock more analyses and workspace tools.</small>
+<button type="button">Explore plans ↗</button>
+</div>
+<div class="user-profile">
+<div class="user-avatar">YK</div>
+<span><b id="profileName">Your Workspace</b><small>Project member</small></span>
+<button id="logoutButton" title="Sign out">⋯</button>
+</div>
+</div>
+
+</aside>
+
+<main class="main-area">
+
+<header class="topbar">
+<div class="breadcrumbs">
+<span>Workspace</span><b>/</b>
+<strong id="topTitle">Analyse request</strong>
+</div>
+<div class="top-actions">
+<button class="icon-button" title="Notifications">♧<i class="notification-dot"></i></button>
+<button class="icon-button" id="themeToggle" title="Toggle theme">☼</button>
+<div class="top-avatar">YK</div>
+</div>
+</header>
+
+<section class="active analyse-view view" id="analyseView">
+
+<div class="page-title-row">
+<div>
+<div class="eyebrow light-eyebrow">REQUIREMENT INTELLIGENCE</div>
+<h1>Project <span class="gold-text">analysis</span></h1>
+<p>Understand the request before your team starts building.</p>
+</div>
+<span class="status-pill"><i></i> AI ENGINE READY</span>
+</div>
+
 <div class="analysis-workspace">
+
 <div class="analysis-conversation">
-<div class="panel-heading"><div><span class="panel-icon">✦</span><div><b>Client request</b><small>Paste the original message below</small></div></div><button class="subtle-button" id="loadSample">Load sample</button></div>
+
+<div class="panel-heading">
+<div>
+<span class="panel-icon">✦</span>
+<div>
+<b>Client request</b>
+<small>Paste the original message below</small>
+</div>
+</div>
+<button class="subtle-button" id="loadSample">Load sample</button>
+</div>
+
 <textarea class="request-input" id="requestInput" placeholder="Paste your client's message here...
 
 Example: We need a modern website for our bakery where customers can view products, learn about our story and place orders online."></textarea>
-<div class="input-footer"><span><span id="charCount">0</span> characters · Keep the original wording</span><button class="btn btn-gradient" id="analyseButton">✦ Analyse request <span>→</span></button></div>
-<div class="analysis-progress hidden" id="analysisProgress"><span class="spinner"></span> Analysing requirements and identifying gaps...</div>
-<div class="conversation-hint"><span>ⓘ</span> Your message is analysed as provided. Avoid adding confidential personal information.</div>
+
+<div class="input-footer">
+<span><span id="charCount">0</span> characters · Keep the original wording</span>
+<button class="btn btn-gradient" id="analyseButton">
+✦ Analyse request <span>→</span>
+</button>
 </div>
+
+<div class="analysis-progress hidden" id="analysisProgress">
+<span class="spinner"></span>
+Analysing requirements and identifying gaps...
+</div>
+
+<div class="conversation-hint">
+<span>ⓘ</span>
+Your message is analysed as provided. Avoid adding confidential personal information.
+</div>
+
+</div>
+
 <div class="analysis-side">
-<div class="analysis-side-card"><div class="side-card-title"><span>✧</span><b>Analysis overview</b><small>YOUR WORKFLOW</small></div><div class="workflow-step done"><i>✓</i><span><b>Understand the request</b><small>Read the client's original message</small></span></div><div class="workflow-step current"><i>2</i><span><b>Identify requirements</b><small>Confirmed · Unclear · Missing</small></span></div><div class="workflow-step"><i>3</i><span><b>Generate client questions</b><small>Resolve uncertainty</small></span></div><div class="workflow-step"><i>4</i><span><b>Create project brief</b><small>Prepare the team to deliver</small></span></div></div>
-<div class="analysis-side-card side-tip"><span class="tip-spark">✦</span><b>Why analyse first?</b><p>Clear requirements reduce assumptions, prevent rework and help teams align with clients before development begins.</p></div>
+
+<div class="analysis-side-card">
+<div class="side-card-title">
+<span>✧</span><b>Analysis overview</b><small>YOUR WORKFLOW</small>
+</div>
+
+<div class="workflow-step done">
+<i>✓</i>
+<span><b>Understand the request</b><small>Read the client's original message</small></span>
+</div>
+
+<div class="workflow-step current">
+<i>2</i>
+<span><b>Identify requirements</b><small>Confirmed · Unclear · Missing</small></span>
+</div>
+
+<div class="workflow-step">
+<i>3</i>
+<span><b>Generate client questions</b><small>Resolve uncertainty</small></span>
+</div>
+
+<div class="workflow-step">
+<i>4</i>
+<span><b>Create project brief</b><small>Prepare the team to deliver</small></span>
 </div>
 </div>
+
+<div class="analysis-side-card side-tip">
+<span class="tip-spark">✦</span>
+<b>Why analyse first?</b>
+<p>Clear requirements reduce assumptions, prevent rework and help teams align with clients before development begins.</p>
+</div>
+
+</div>
+</div>
+
 <div class="results-section hidden" id="resultsSection">
-<div class="results-heading"><div><div class="eyebrow light-eyebrow">ANALYSIS COMPLETE</div><h2>Here's what we <span class="gold-text">found.</span></h2></div><button class="btn btn-gold" id="openBrief">Open project brief →</button></div>
-<div class="metric-grid"><div class="metric-card"><span class="metric-dot confirmed-dot"></span><small>CONFIRMED</small><strong id="confirmedCount">0</strong><span>Clearly stated</span></div><div class="metric-card"><span class="metric-dot unclear-dot"></span><small>UNCLEAR</small><strong id="unclearCount">0</strong><span>Needs clarification</span></div><div class="metric-card"><span class="metric-dot missing-dot"></span><small>MISSING</small><strong id="missingCount">0</strong><span>Not provided</span></div><div class="metric-card"><span class="metric-dot question-dot"></span><small>QUESTIONS</small><strong id="questionCount">0</strong><span>To ask the client</span></div></div>
-<div class="result-columns"><div class="result-card"><h3>Requirement breakdown</h3><div id="requirementResults"></div></div><div class="result-card"><h3>Questions to clarify</h3><div id="questionResults"></div></div></div>
+
+<div class="results-heading">
+<div>
+<div class="eyebrow light-eyebrow">ANALYSIS COMPLETE</div>
+<h2>Here's what we <span class="gold-text">found.</span></h2>
 </div>
-</section></main></section>
-<div class="toast" id="toast"></div><script>const toast=m=>{const t=document.getElementById('toast');if(t){t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){e.preventDefault();location.href=({dashboard:'02_Dashboard.html',chat:'03_Chat.html',analyse:'04_Analyse.html',brief:'05_Project_Brief.html',history:'06_History.html',settings:'02_Dashboard.html'})[b.dataset.page]||'02_Dashboard.html'}});
-document.getElementById('logoutButton')?.addEventListener('click',()=>location.href='01_Login.html');
-document.getElementById('collapseSidebar')?.addEventListener('click',()=>document.querySelector('.sidebar')?.classList.toggle('collapsed'));
-document.getElementById('themeToggle')?.addEventListener('click',()=>document.body.classList.toggle('warm-theme'));
-const sample='We need a modern website for our bakery. Customers should view cakes and breads, learn about our story and place orders online. It should work well on mobile. Payment options and delivery coverage are not decided yet.';
-document.getElementById('loadSample')?.addEventListener('click',()=>{document.getElementById('requestInput').value=sample;document.getElementById('charCount').textContent=sample.length});document.getElementById('requestInput')?.addEventListener('input',e=>document.getElementById('charCount').textContent=e.target.value.length);
-document.getElementById('analyseButton')?.addEventListener('click',()=>{const text=document.getElementById('requestInput').value.trim();if(!text){toast('Paste a client request first.');return}const confirmed=(/website|app|mobile|order|product|service/i.test(text)?3:1), unclear=(/not decided|maybe|soon|modern/i.test(text)?2:1), missing=(/budget|payment|delivery/i.test(text)?1:3);document.getElementById('confirmedCount').textContent=confirmed;document.getElementById('unclearCount').textContent=unclear;document.getElementById('missingCount').textContent=missing;document.getElementById('questionCount').textContent=Math.min(6,missing+unclear);document.getElementById('requirementResults').innerHTML='<div class="requirement-item"><span class="tag confirmed">confirmed</span><div><b>Core project request</b><small>Key details were identified from the submitted message.</small></div></div><div class="requirement-item"><span class="tag unclear">unclear</span><div><b>Scope needs clarification</b><small>Some details require confirmation with the client.</small></div></div><div class="requirement-item"><span class="tag missing">missing</span><div><b>Budget and delivery details</b><small>These details should be confirmed before development.</small></div></div>';document.getElementById('questionResults').innerHTML='<div class="question-item"><b class="question-number">01</b><span>What is the approved budget and target launch date?</span></div><div class="question-item"><b class="question-number">02</b><span>Which payment and delivery options should be supported?</span></div>';document.getElementById('resultsSection').classList.remove('hidden');localStorage.setItem('briefready_last_request',text);toast('Demo analysis complete. Connect an LLM API for AI analysis.')});document.getElementById('openBrief')?.addEventListener('click',()=>location.href='05_Project_Brief.html');
-</script></body></html>
+<button class="btn btn-gold" id="openBrief">Open project brief →</button>
+</div>
+
+<div class="metric-grid">
+
+<div class="metric-card">
+<span class="metric-dot confirmed-dot"></span>
+<small>CONFIRMED</small>
+<strong id="confirmedCount">0</strong>
+<span>Clearly stated</span>
+</div>
+
+<div class="metric-card">
+<span class="metric-dot unclear-dot"></span>
+<small>UNCLEAR</small>
+<strong id="unclearCount">0</strong>
+<span>Needs clarification</span>
+</div>
+
+<div class="metric-card">
+<span class="metric-dot missing-dot"></span>
+<small>MISSING</small>
+<strong id="missingCount">0</strong>
+<span>Not provided</span>
+</div>
+
+<div class="metric-card">
+<span class="metric-dot question-dot"></span>
+<small>QUESTIONS</small>
+<strong id="questionCount">0</strong>
+<span>To ask the client</span>
+</div>
+
+</div>
+
+<div class="result-columns">
+<div class="result-card">
+<h3>Requirement breakdown</h3>
+<div id="requirementResults"></div>
+</div>
+
+<div class="result-card">
+<h3>Questions to clarify</h3>
+<div id="questionResults"></div>
+</div>
+</div>
+
+</div>
+
+</section>
+</main>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script src="../config.js"></script>
+<script>
+
+const toast = message => {
+    const element = document.getElementById('toast');
+
+    if (element) {
+        element.textContent = message;
+        element.classList.add('show');
+
+        setTimeout(() => {
+            element.classList.remove('show');
+        }, 2400);
+    }
+};
+
+
+// PAGE NAVIGATION
+
+const pagePaths = {
+    dashboard: '../dashboard/02_Dashboard.html',
+    chat: '../chat/03_Chat.html',
+    analyse: '../analysis/04_Analyse.html',
+    brief: '../	generated-brief/05_Project_Brief.html',
+    history: '../history/06_History.html',
+    settings: '../dashboard/02_Dashboard.html'
+};
+
+document.addEventListener('click', event => {
+    const button = event.target.closest('[data-page]');
+
+    if (button) {
+        event.preventDefault();
+        location.href = pagePaths[button.dataset.page] || pagePaths.dashboard;
+    }
+});
+
+document.getElementById('logoutButton')?.addEventListener('click', () => {
+    location.href = '../login/01_Login.html';
+});
+
+document.getElementById('collapseSidebar')?.addEventListener('click', () => {
+    document.querySelector('.sidebar')?.classList.toggle('collapsed');
+});
+
+document.getElementById('themeToggle')?.addEventListener('click', () => {
+    document.body.classList.toggle('warm-theme');
+});
+
+
+// SAMPLE REQUEST
+
+const sample = 'We need a modern website for our bakery. Customers should view cakes and breads, learn about our story and place orders online. It should work well on mobile. Payment options and delivery coverage are not decided yet.';
+
+const requestInput = document.getElementById('requestInput');
+
+// RESTORE ANALYSIS FROM CHAT
+
+const savedAnalysis = localStorage.getItem('briefready_last_analysis');
+
+if (savedAnalysis) {
+    try {
+        const saved = JSON.parse(savedAnalysis);
+        const brief = saved.brief;
+
+        if (
+            saved.request &&
+            brief &&
+            Array.isArray(brief.confirmed) &&
+            Array.isArray(brief.unclear) &&
+            Array.isArray(brief.missing)
+        ) {
+            requestInput.value = saved.request;
+
+            document.getElementById('charCount').textContent =
+                saved.request.length;
+
+            // Restore counts
+            document.getElementById('confirmedCount').textContent =
+                brief.confirmed.length;
+
+            document.getElementById('unclearCount').textContent =
+                brief.unclear.length;
+
+            document.getElementById('missingCount').textContent =
+                brief.missing.length;
+
+            // Restore requirement breakdown
+            const results = document.getElementById('requirementResults');
+            results.replaceChildren();
+
+            function addSavedGroup(label, items, description) {
+                items.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'requirement-item';
+
+                    const tag = document.createElement('span');
+                    tag.className = `tag ${label}`;
+                    tag.textContent = label;
+
+                    const content = document.createElement('div');
+
+                    const heading = document.createElement('b');
+                    heading.textContent = item;
+
+                    const detail = document.createElement('small');
+                    detail.textContent = description;
+
+                    content.append(heading, detail);
+                    row.append(tag, content);
+                    results.appendChild(row);
+                });
+            }
+
+            addSavedGroup(
+                'confirmed',
+                brief.confirmed,
+                'Explicitly stated by the client.'
+            );
+
+            addSavedGroup(
+                'unclear',
+                brief.unclear,
+                'Needs clarification.'
+            );
+
+            addSavedGroup(
+                'missing',
+                brief.missing,
+                'Not provided in the request.'
+            );
+
+            // Restore clarification questions
+            const questions = saved.questions || [];
+
+            document.getElementById('questionCount').textContent =
+                questions.length;
+
+            const questionResults =
+                document.getElementById('questionResults');
+
+            questionResults.replaceChildren();
+
+            questions.forEach((question, index) => {
+                const row = document.createElement('div');
+                row.className = 'question-item';
+
+                const number = document.createElement('b');
+                number.className = 'question-number';
+                number.textContent = String(index + 1).padStart(2, '0');
+
+                const content = document.createElement('span');
+                content.textContent = question;
+
+                row.append(number, content);
+                questionResults.appendChild(row);
+            });
+
+            document.getElementById('resultsSection')
+                .classList.remove('hidden');
+        }
+    } catch (error) {
+        console.error('Could not restore saved analysis:', error);
+    }
+}
+
+document.getElementById('loadSample')?.addEventListener('click', () => {
+    requestInput.value = sample;
+    document.getElementById('charCount').textContent = sample.length;
+});
+
+requestInput?.addEventListener('input', event => {
+    document.getElementById('charCount').textContent = event.target.value.length;
+});
+
+
+// REAL BACKEND ANALYSIS
+
+document.getElementById('analyseButton')?.addEventListener('click', async () => {
+
+    const text = requestInput.value.trim();
+    const button = document.getElementById('analyseButton');
+    const progress = document.getElementById('analysisProgress');
+
+    if (!text) {
+        toast('Paste a client request first.');
+        return;
+    }
+
+    button.disabled = true;
+    progress.classList.remove('hidden');
+
+    try {
+
+        const response = await fetch(`${window.BRIEFREADY_API_URL}/analyze`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                message: text
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(`Server returned ${response.status}`);
+        }
+
+        const data = await response.json();
+        const brief = data.brief;
+
+        if (
+            !brief ||
+            !Array.isArray(brief.confirmed) ||
+            !Array.isArray(brief.unclear) ||
+            !Array.isArray(brief.missing)
+        ) {
+            throw new Error('Invalid analysis response');
+        }
+
+
+        // UPDATE COUNTS
+
+        document.getElementById('confirmedCount').textContent = brief.confirmed.length;
+        document.getElementById('unclearCount').textContent = brief.unclear.length;
+        document.getElementById('missingCount').textContent = brief.missing.length;
+
+
+        // DISPLAY REQUIREMENTS
+
+        const results = document.getElementById('requirementResults');
+        results.replaceChildren();
+
+        function addGroup(label, items, description) {
+
+            items.forEach(item => {
+
+                const row = document.createElement('div');
+                row.className = 'requirement-item';
+
+                const tag = document.createElement('span');
+                tag.className = `tag ${label}`;
+                tag.textContent = label;
+
+                const content = document.createElement('div');
+
+                const heading = document.createElement('b');
+                heading.textContent = item;
+
+                const detail = document.createElement('small');
+                detail.textContent = description;
+
+                content.append(heading, detail);
+                row.append(tag, content);
+
+                results.appendChild(row);
+
+            });
+
+        }
+
+        addGroup('confirmed', brief.confirmed, 'Explicitly stated by the client.');
+        addGroup('unclear', brief.unclear, 'Needs clarification.');
+        addGroup('missing', brief.missing, 'Not provided in the request.');
+
+
+        // GENERATE CLARIFICATION QUESTIONS
+
+        // GENERATE CLARIFICATION QUESTIONS
+
+function createQuestion(item, category) {
+    const topic = item.toLowerCase();
+
+    if (topic.includes('budget')) {
+        return 'What is the approximate budget allocated for this project?';
+    }
+
+    if (topic.includes('hosting') || topic.includes('deployment')) {
+        return 'Do you have a preferred hosting or deployment platform?';
+    }
+
+    if (topic.includes('pages')) {
+        return 'Which pages should the website include? For example, Home, About Us, Products and Contact.';
+    }
+
+    if (topic.includes('content')) {
+        return 'Will you provide the website text and images, or should these be created for you?';
+    }
+
+    if (topic.includes('payment')) {
+        return 'Which payment methods would you like to support?';
+    }
+
+    if (topic.includes('delivery')) {
+        return 'Which locations should the delivery service cover?';
+    }
+
+    if (topic.includes('launch') || topic.includes('deadline')) {
+        return 'What is the exact target launch date?';
+    }
+
+    return category === 'unclear'
+        ? `Could you clarify: ${item}?`
+        : `Could you provide details about: ${item}?`;
+}
+
+const questions = [
+    ...brief.unclear.map(item => createQuestion(item, 'unclear')),
+    ...brief.missing.map(item => createQuestion(item, 'missing'))
+].slice(0, 6);
+
+if (questions.length === 0) {
+    questions.push('Are all the listed requirements correct and approved?');
+}
+        document.getElementById('questionCount').textContent = questions.length;
+
+        const questionResults = document.getElementById('questionResults');
+        questionResults.replaceChildren();
+
+        questions.forEach((question, index) => {
+
+            const row = document.createElement('div');
+            row.className = 'question-item';
+
+            const number = document.createElement('b');
+            number.className = 'question-number';
+            number.textContent = String(index + 1).padStart(2, '0');
+
+            const content = document.createElement('span');
+            content.textContent = question;
+
+            row.append(number, content);
+            questionResults.appendChild(row);
+
+        });
+
+
+        // SAVE ANALYSIS FOR PROJECT BRIEF
+
+// Clear edits from the previous project
+localStorage.removeItem('briefready_edited_document');
+
+localStorage.setItem('briefready_last_request', text);
+
+localStorage.setItem('briefready_last_analysis', JSON.stringify({
+    request: text,
+    received_at: data.received_at,
+    response_ms: data.response_ms,
+    brief: brief,
+    questions: questions
+}));
+// SAVE ANALYSIS TO HISTORY
+const history = JSON.parse(localStorage.getItem('briefready_history') || '[]');
+
+const analysisSnapshot = {
+    request: text,
+    received_at: data.received_at,
+    response_ms: data.response_ms,
+    brief: brief,
+    questions: questions
+};
+
+history.unshift({
+    id: Date.now(),
+    title: text.length > 55 ? text.slice(0, 55) + '...' : text,
+    type: 'analysis',
+    date: new Date().toISOString(),
+    data: analysisSnapshot
+});
+localStorage.setItem('briefready_history', JSON.stringify(history));
+
+
+
+        // SHOW RESULTS
+
+        document.getElementById('resultsSection').classList.remove('hidden');
+
+        document.getElementById('resultsSection').scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+
+        toast('Real AI analysis completed!');
+
+    } catch (error) {
+
+        console.error('Analysis failed:', error);
+        toast('Analysis failed. Check that the backend is running.');
+
+    } finally {
+
+        button.disabled = false;
+        progress.classList.add('hidden');
+
+    }
+
+});
+
+
+// PROJECT BRIEF NAVIGATION
+
+document.getElementById('openBrief')?.addEventListener('click', () => {
+    location.href = '../generated-brief/05_Project_Brief.html';
+});
+
+</script>
+
+</body>
+</html>
