@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | BriefReady</title>
+    <link rel="stylesheet" href="../style/style.css">
+</head>
+<body>
+    <main class="login-page">
+        <nav class="login-nav">
+            <a href="../login/01_Login.html" class="brand">
+                <span class="brand-mark">B</span>
+                <span>Brief<span class="brand-gold">Ready</span></span>
+            </a>
+        </nav>
+
+        <section class="login-content">
+            <div class="login-copy">
+                <div class="eyebrow">✦ YOUR PROJECT STARTS HERE</div>
+                <h1>Create your <span class="gradient-text">account.</span></h1>
+                <p class="login-lead">
+                    Set up your BriefReady profile and turn project ideas
+                    into clear, structured plans.
+                </p>
+            </div>
+
+            <div class="auth-card">
+                <div class="auth-heading">
+                    <div class="auth-symbol">✦</div>
+                    <div>
+                        <h2>Create account</h2>
+                        <p>Join BriefReady today</p>
+                    </div>
+                </div>
+
+
+
+
+
+                <form id="registerForm">
+                    <label for="fullName">Full name</label>
+                    <input id="fullName" type="text"
+                           placeholder="Your name" required>
+
+                    <label for="email">Email address</label>
+                    <input id="email" type="email"
+                           placeholder="you@example.com" required>
+
+                    <label for="password">Password</label>
+                    <input id="password" type="password"
+                           placeholder="At least 8 characters"
+                           minlength="8" required>
+
+                    <label for="confirmPassword">Confirm password</label>
+                    <input id="confirmPassword" type="password"
+                           placeholder="Enter password again" required>
+
+                    <button class="btn btn-gold auth-submit" type="submit">
+                        Create account →
+                    </button>
+                </form>
+
+                <p class="auth-foot">
+                    Already have an account?
+                    <a href="../login/01_Login.html">Sign in</a>
+                </p>
+
+                <p class="auth-note">
+                    Demo registration — accounts are not stored.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match.');
+                return;
+            }
+
+            alert('Demo account created! Welcome to BriefReady.');
+            window.location.href = '../dashboard/02_Dashboard.html';
+        });
+
+
+    </script>
+</body>
+</html>
