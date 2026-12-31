@@ -419,25 +419,10 @@ document.getElementById('copyBrief')?.addEventListener('click', () => {
 });
 
 
-// Download brief
+// Download brief as PDF
 document.getElementById('downloadBrief')?.addEventListener('click', () => {
-
-    const blob = new Blob(
-        [briefDocument.innerHTML],
-        { type: 'text/html' }
-    );
-
-    const a = document.createElement('a');
-
-    a.href = URL.createObjectURL(blob);
-    a.download = 'BriefReady-Project-Brief.html';
-
-    a.click();
-
-    URL.revokeObjectURL(a.href);
-
+    window.print();
 });
-
 
 // Assistant form
 document.getElementById('briefAssistantForm')?.addEventListener('submit', e => {
@@ -475,7 +460,14 @@ if (saved) {
 
     const brief = data.brief;
 
-    const questions = data.questions || [];
+    const questions = data.questions || [
+    ...brief.unclear.map(item => `Could you clarify: ${item}?`),
+    ...brief.missing.map(item => `Could you provide details about: ${item}?`)
+].slice(0, 6);
+
+if (questions.length === 0) {
+    questions.push('Are all the listed requirements correct and approved?');
+}
 
 
     // Executive summary
@@ -578,10 +570,11 @@ if (saved) {
     deliverables.replaceChildren();
 
     [
-        'Reviewed and validated project requirements.',
-        'Agreed project scope and deliverables.',
-        'Client-approved delivery plan.'
-    ].forEach(item => {
+    `A project scope document covering: ${brief.confirmed.join('; ')}.`,
+    'A functional requirements and acceptance checklist.',
+    'A clarification document covering all missing and unclear requirements.',
+    'A project validation plan for client review and approval.'
+].forEach(item => {
 
         const li = document.createElement('li');
 
@@ -617,6 +610,22 @@ if (saved) {
 
     assumptions.append(note, riskList);
 
+
+    // SAVE PROJECT BRIEF TO HISTORY (WITHOUT DUPLICATES)
+const history = JSON.parse(localStorage.getItem('briefready_history') || '[]');
+
+const briefId = `brief-${data.received_at}`;
+
+if (!history.some(item => item.id === briefId)) {
+    history.unshift({
+        id: briefId,
+        title: `Project Brief — ${data.request.slice(0, 45)}`,
+        type: 'brief',
+        date: new Date().toISOString()
+    });
+
+    localStorage.setItem('briefready_history', JSON.stringify(history));
+}
 
     // Mark the document as generated
     briefDocument.dataset.generated = 'true';

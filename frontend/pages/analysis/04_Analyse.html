@@ -226,6 +226,7 @@ Your message is analysed as provided. Avoid adding confidential personal informa
 
 <div class="toast" id="toast"></div>
 
+<script src="../config.js"></script>
 <script>
 
 const toast = message => {
@@ -419,7 +420,7 @@ document.getElementById('analyseButton')?.addEventListener('click', async () => 
 
     try {
 
-        const response = await fetch('http://127.0.0.1:8000/analyze', {
+        const response = await fetch(`${window.BRIEFREADY_API_URL}/analyze`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -576,6 +577,26 @@ localStorage.setItem('briefready_last_analysis', JSON.stringify({
     brief: brief,
     questions: questions
 }));
+// SAVE ANALYSIS TO HISTORY
+const history = JSON.parse(localStorage.getItem('briefready_history') || '[]');
+
+const analysisSnapshot = {
+    request: text,
+    received_at: data.received_at,
+    response_ms: data.response_ms,
+    brief: brief,
+    questions: questions
+};
+
+history.unshift({
+    id: Date.now(),
+    title: text.length > 55 ? text.slice(0, 55) + '...' : text,
+    type: 'analysis',
+    date: new Date().toISOString(),
+    data: analysisSnapshot
+});
+localStorage.setItem('briefready_history', JSON.stringify(history));
+
 
 
         // SHOW RESULTS
